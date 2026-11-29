@@ -187,19 +187,22 @@ void main(void) {
 
 // Checks for expired timers, updated their corresponding flags
 void check_timer_flags() {
-    if (timer_expired & (1u << TMR_AMB))  amb_timer_flag = 1; // AMBER timer fired
+    uint8_t tmp_expired = timer_expired;;
+    timer_expired = 0; // "consume" the expired flag to stop race condition that resets the flag every tick
     
-    if (timer_expired & (1u << TMR_RED))  red_timer_flag = 1; // RED timer fired
+    if (tmp_expired & (1u << TMR_AMB))  amb_timer_flag = 1; // AMBER timer fired
     
-    if (timer_expired & (1u << TMR_NC))  nochange_flag = 1;   // NO CHANGE timer fired
+    if (tmp_expired & (1u << TMR_RED))  red_timer_flag = 1; // RED timer fired
     
-    if (timer_expired & (1u << TMR_PC))  pc_timer_flag = 1;   // Pedestrian Crossing timer fired
+    if (tmp_expired & (1u << TMR_NC))  nochange_flag = 1;   // NO CHANGE timer fired
     
-    if (timer_expired & (1u << TMR_WAIT)) wait_timer_flag = 1; // Wait Timer fired
+    if (tmp_expired & (1u << TMR_PC))  pc_timer_flag = 1;   // Pedestrian Crossing timer fired
     
-    if (timer_expired & (1u << TMR_FS))  fs_timer_flag = 1;   // "FAST SWITCH" timer fired
+    if (tmp_expired & (1u << TMR_WAIT)) wait_timer_flag = 1; // Wait Timer fired
     
-    if (timer_expired & (1u << TMR_WD))  watchdog_flag = 1;   // WATCHDOG timer fired
+    if (tmp_expired & (1u << TMR_FS))  fs_timer_flag = 1;   // "FAST SWITCH" timer fired
+    
+    if (tmp_expired & (1u << TMR_WD))  watchdog_flag = 1;   // WATCHDOG timer fired
    
 }
 
