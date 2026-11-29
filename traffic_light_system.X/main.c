@@ -381,7 +381,7 @@ void setup(void) {
     
     // ### FSM Starting Conditions ###
     // State: S2 (All Red)
-    // Inputs: Ped Done, SR Done, upper 5 bits always 1
+    // Inputs: Ped Done, SR Done, upper 6 bits always 1
     set_wl(0); // Wait Lights could potentially be on a startup, force off
     ped_cross_done = 1;
     side_road_done = 1;
