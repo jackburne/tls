@@ -81,8 +81,8 @@ void __interrupt(low_priority) low_isr(void) {
         tmr0_tick(); // Update tick counts
         check_timer_flags(); // update timer flags
         // Reload the TIMER0 preload values
-        TMR0L = TMR0L_VAL;
         TMR0H = TMR0H_VAL;
+        TMR0L = TMR0L_VAL;
     }
     
     // ADC0 Interrupt fires
@@ -93,12 +93,12 @@ void __interrupt(low_priority) low_isr(void) {
         if(ADRESH >= CAR) { // If statement. If the value of ADRESH (0-255) is greater than 71.
             // ADRESH value is >=71 so there is a vehicle present on the sensor >=1.4v.
             switch (adc_idx) {
-                case 0: // MR1
-                case 1: // MR2
+                case ADC_MR1: // MR1
+                case ADC_MR2: // MR2
                     main_road_req = 1;
                     break;
-                case 2: // SR1
-                case 3: // SR2
+                case ADC_SR1: // SR1
+                case ADC_SR2: // SR2
                     side_road_req = 1;
                     break;
             }
