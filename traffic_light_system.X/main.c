@@ -337,6 +337,7 @@ void enter_next_state(state_t new_state) {
             ped_cross_done = 0;
             watchdog_flag = 0;
             // Start Amber Light timer
+            amb_timer_flag = 0;
             start_amb_timer();
             break;
     }
