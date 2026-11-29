@@ -66,8 +66,10 @@ void __interrupt(high_priority) high_isr(void) {
     // INT0 Flag indicates Ped button is pressed & is INT0 Enabled?
     if (PED_IN && INTCONbits.INT0E) {
         PED_IN = 0; // Clear the flag
-        ped_cross_req = 1; // Tell the FSM Peds want to cross
-        set_wl(1); // Set the wait lights on
+        if (state != ST_PED_GREEN) {
+            ped_cross_req = 1; // Tell the FSM Peds want to cross
+            set_wl(1); // Set the wait lights on
+        }
     }
     return;
 }
