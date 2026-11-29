@@ -120,7 +120,7 @@ void start_wait_timer() {
 // 5 minute "Watchdog timer", if not change happens for 5 mins, do a complete loop
 void start_wd_timer() {
     //tmr0_start(TMR_WD, MS_TO_TICK(300000));
-    tmr0_start(TMR_WD, MS_TO_TICK(103000000));
+    tmr0_start(TMR_WD, MS_TO_TICK(30000));
 }
 
 
