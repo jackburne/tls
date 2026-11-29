@@ -89,13 +89,13 @@ void start_amb_timer() {
 
 // 10s timer before Side Road goes red again
 void start_sr_timer() {
-    tmr0_start(TMR_RED, MS_TO_TICK(10000));
+    tmr0_start(TMR_SR, MS_TO_TICK(10000));
 }
 
 
 // Stop the "Side Road Green" timer if we moved on the "Fast Switch" timer
 void stop_sr_timer() {
-    tmr0_stop(TMR_RED);
+    tmr0_stop(TMR_SR);
 }
 
 
