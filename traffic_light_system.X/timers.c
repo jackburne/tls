@@ -87,21 +87,21 @@ void start_amb_timer() {
 }
 
 
-// 1 minute timer before Side Road goes red again
-void start_red_timer() {
-    tmr0_start(TMR_RED, MS_TO_TICK(1000));
+// 10s timer before Side Road goes red again
+void start_sr_timer() {
+    tmr0_start(TMR_RED, MS_TO_TICK(10000));
 }
 
 
-void stop_red_timer() {
+// Stop the "Side Road Green" timer if we moved on the "Fast Switch" timer
+void stop_sr_timer() {
     tmr0_stop(TMR_RED);
 }
 
 
-// 2 minute "No Change" Timer
+// 15 Second "No Change" Timer
 void start_nc_timer() {
-    //tmr0_start(TMR_NC, MS_TO_TICK(120000));
-    tmr0_start(TMR_NC, MS_TO_TICK(3000)); // Test Case, 10 seconds so I dont wait ages for testing
+    tmr0_start(TMR_NC, MS_TO_TICK(15000));
 }
 
 
@@ -117,27 +117,26 @@ void start_wait_timer() {
 }
 
 
-// 5 minute "Watchdog timer", if not change happens for 5 mins, do a complete loop
+// 5 minute "Watchdog timer", if not change happens for 30s, do a side road loop
 void start_wd_timer() {
-    //tmr0_start(TMR_WD, MS_TO_TICK(300000));
     tmr0_start(TMR_WD, MS_TO_TICK(30000));
 }
 
 
-// Stop the watchdog timer if we transition for any reason
+// Stop the watchdog timer if we transition away from the main road for any reason
 void stop_wd_timer() {
     tmr0_stop(TMR_WD);
 }
 
 
-// "Fast Switch" away form side road if there is main road demand
-// Always shorter than RED timer, 30 seconds
+// "Fast Switch" away from side road if there is main road demand
+// Always shorter than RED timer, 5 seconds
 void start_fast_switch_timer() {
-    tmr0_start(TMR_FS, MS_TO_TICK(30000));
+    tmr0_start(TMR_FS, MS_TO_TICK(5000));
 }
 
 
-// Stop the fast swtich if we moved on the RED timer
+// Stop the "fast switch" timer if we moved on the RED timer
 void stop_fast_switch_timer() {
     tmr0_stop(TMR_FS);
 }

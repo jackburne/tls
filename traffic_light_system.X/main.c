@@ -316,7 +316,7 @@ void enter_next_state(state_t new_state) {
             red_timer_flag = 0;
             fs_timer_flag = 0;
             side_road_req = 0;
-            start_red_timer();
+            start_sr_timer();
             start_fast_switch_timer();
             break;
         case ST_SR_AMBER: // S6
@@ -328,7 +328,7 @@ void enter_next_state(state_t new_state) {
             side_road_done = 1;
             // If running, stop the fast switch timer, and start the amber timer
             stop_fast_switch_timer();
-            stop_red_timer();
+            stop_sr_timer();
             amb_timer_flag = 0;
             start_amb_timer();
             break;
