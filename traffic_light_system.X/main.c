@@ -171,8 +171,7 @@ void main(void) {
                 if (ANY_SET(fsm_inputs, IN_NC_TIMER_DONE) &&
                         ANY_SET(fsm_inputs, (IN_SR_REQ | IN_PC_REQ))) {
                     enter_next_state(ST_MR_AMBER);
-                }
-                if (ANY_SET(fsm_inputs, IN_WD_TIMER_DONE)) {
+                } else if (ANY_SET(fsm_inputs, IN_WD_TIMER_DONE)) {
                     enter_next_state(ST_MR_AMBER);
                 }
                 break;
@@ -327,6 +326,7 @@ void enter_next_state(state_t new_state) {
             side_road_done = 1;
             // If running, stop the fast switch timer, and start the amber timer
             stop_fast_switch_timer();
+            stop_red_timer();
             amb_timer_flag = 0;
             start_amb_timer();
             break;
