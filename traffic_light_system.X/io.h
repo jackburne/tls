@@ -28,7 +28,7 @@
 // Pedestrian Lights
 // Used to set all the WL bits without overwriting the value on RB0
 #define PED_WL_MASK 0x0F
-// Macro to set write a value just to the upper 4 bits, whilst maintaining the
+// Macro to set a value just to the upper 4 bits, whilst maintaining the
 // value in the lower 4 bits (specifically RB0, but we don't care about 1-3)
 #define PED_WL_SET(val) (LATB = (LATB & 0x0F) | (((val) & PED_WL_MASK) << 4))
 // Use macro like: PED_WL_SET(0b1111) to turn all wait lights on
@@ -43,8 +43,8 @@
 #define OUT_MR_AMB  LATDbits.LATD6
 #define OUT_MR_RED  LATDbits.LATD7
 // Using the Latched outputs instead of PORTx bits
-// as this removes the need reading the value directly off the port,
-// it will just assume the value is whatever the PORTx register holds
+// as this removes the need for reading the value directly off the port each time.
+// instead, it will just assume the value is whatever the PORTx register holds
 // which is better practice for the PICs
 
 

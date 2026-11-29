@@ -16,6 +16,7 @@
 #include "fsm_vector_masks.h" // bit masking for easier input checks
 #include "io.h"               // Handles IO bits
 #include "timers.h"           // Configures HW timers and controls SW timers
+#include "adc.h"
 
 
 // Possible States, enum used for faster referencing
@@ -73,12 +74,7 @@ void __interrupt(high_priority) high_isr(void) {
 
 
 // LP ISR handles road sensors and timers
-void __interrupt(low_priority) low_isr(void) {
-    // Side Road Request
-    if (PIE1bits.ADIE && PIR1bits.ADIF) { // ADC interrupt enabled && conversion is finished
-        // TODO: Implement me
-    }
-    
+void __interrupt(low_priority) low_isr(void) {  
     // TIMER0 Interrupt fires, and interrupts enabled
     if (INTCONbits.TMR0IE && INTCONbits.TMR0IF) {
         INTCONbits.TMR0IF = 0; // Clear the interrupt flag
@@ -87,6 +83,42 @@ void __interrupt(low_priority) low_isr(void) {
         // Reload the TIMER0 preload values
         TMR0L = TMR0L_VAL;
         TMR0H = TMR0H_VAL;
+    }
+    
+    // ADC0 Interrupt fires
+    if (PIE1bits.ADIE && PIR1bits.ADIF) {
+        PIR1bits.ADIF = 0; // Clear interrupt flag
+
+        // If we're measuring above the threshold, a car is present
+        if(ADRESH >= CAR) { // If statement. If the value of ADRESH (0-255) is greater than 71.
+            // ADRESH value is >=71 so there is a vehicle present on the sensor >=1.4v.
+            switch (adc_idx) {
+                case 0: // MR1
+                case 1: // MR2
+                    main_road_req = 1;
+                    break;
+                case 2: // SR1
+                case 3: // SR2
+                    side_road_req = 1;
+                    break;
+            }
+        }
+
+        switch_adc_chan();
+    }
+    
+    // TIMER1 Interrupt enabled and fires
+    if (PIE1bits.TMR1IE && PIR1bits.TMR1IF) {
+        PIR1bits.TMR1IF = 0; // Clear the interrupt flag
+        TMR1H = TMR1H_VAL;   // Reload starting value
+        TMR1L = TMR1L_VAL;
+        
+        // Reset the ADC for a new measurement, change it's channel
+        // This is done in TMR1 to "throttle" the ADC to only convert 1 measurement
+        // every 25ms
+        if (!ADCON0bits.GO) {
+            ADCON0bits.GO = 1;
+        }
     }
     return;
 }
@@ -100,7 +132,7 @@ void main(void) {
             case ST_ALL_RED:        // S2
                 if (NONE_SET(fsm_inputs, (IN_PC_REQ | IN_SR_REQ)) 
                         && ALL_SET(fsm_inputs, IN_WAIT_TIMER_DONE)) {
-                    enter_next_state(ST_MR_AMBER);
+                    enter_next_state(ST_MR_AMBER_RED);
                 } else if (ALL_SET(fsm_inputs, IN_PC_REQ | IN_WAIT_TIMER_DONE)) {
                     enter_next_state(ST_PED_GREEN);
                 } else if (ALL_SET(fsm_inputs, (IN_SR_REQ | IN_WAIT_TIMER_DONE))) {
@@ -130,12 +162,15 @@ void main(void) {
                 break;
             case ST_MR_AMBER_RED:   // S7
                 if (ANY_SET(fsm_inputs, IN_AMB_TIMER_DONE)) {
-                    enter_next_state(ST_ALL_RED);
+                    enter_next_state(ST_MR_GREEN);
                 }
                 break;
             case ST_MR_GREEN:       // S0
                 if (ANY_SET(fsm_inputs, IN_NC_TIMER_DONE) &&
-                        ANY_SET(fsm_inputs, (IN_WD_TIMER_DONE | IN_SR_REQ | IN_PC_REQ))) {
+                        ANY_SET(fsm_inputs, (IN_SR_REQ | IN_PC_REQ))) {
+                    enter_next_state(ST_MR_AMBER);
+                }
+                if (ANY_SET(fsm_inputs, IN_WD_TIMER_DONE)) {
                     enter_next_state(ST_MR_AMBER);
                 }
                 break;
@@ -156,13 +191,16 @@ void check_timer_flags() {
     
     if (timer_expired & (1u << TMR_RED))  red_timer_flag = 1; // RED timer fired
     
-    if (timer_expired & (1u << TMR_WD))  watchdog_flag = 1;   // WATCHDOG timer fired
-    
     if (timer_expired & (1u << TMR_NC))  nochange_flag = 1;   // NO CHANGE timer fired
     
     if (timer_expired & (1u << TMR_PC))  pc_timer_flag = 1;   // Pedestrian Crossing timer fired
     
+    if (timer_expired & (1u << TMR_WAIT)) wait_timer_flag = 1; // Wait Timer fired
+    
     if (timer_expired & (1u << TMR_FS))  fs_timer_flag = 1;   // "FAST SWITCH" timer fired
+    
+    if (timer_expired & (1u << TMR_WD))  watchdog_flag = 1;   // WATCHDOG timer fired
+   
 }
 
 
@@ -171,8 +209,11 @@ void check_timer_flags() {
 void update_input_vector() {
     uint16_t in = 0b1111100000000000; // Temporary input vector of all 0's, 1's for the upper bits we don't use (11-15)
     
+    // Check for Main Road Requests
+    if (main_road_req && !main_road_done) in |= IN_MR_REQ;
+    
     // Check for Side Road Requests
-    if (side_road_req && !side_road_done) in |= IN_SR_REQ; // Set SR_REQ bit}
+    if (side_road_req && !side_road_done) in |= IN_SR_REQ; // Set SR_REQ bit
     
     // Check for Pedestrian Crossing Requests
     if (ped_cross_req && !ped_cross_done) in |= IN_PC_REQ;
@@ -209,9 +250,11 @@ void enter_next_state(state_t new_state) {
             set_mr(3);
             set_sr(0);
             set_pc(0);
-            // Clear the "No Change" & Watchdog flags
+            // Clear the "No Change", Watchdog & main road request flags
             watchdog_flag = 0;
             nochange_flag = 0;
+            wait_timer_flag = 0;
+            main_road_req = 0;
             // Start the "No Change" & Watchdog timers
             start_nc_timer();
             start_wd_timer();
@@ -262,9 +305,10 @@ void enter_next_state(state_t new_state) {
             set_mr(0);
             set_sr(3);
             set_pc(0);
-            // Clear red and fast switch flags & Start the timers
+            // Clear red, fast switch & side road request flags & Start the timers
             red_timer_flag = 0;
             fs_timer_flag = 0;
+            side_road_req = 0;
             start_red_timer();
             start_fast_switch_timer();
             break;
@@ -300,10 +344,13 @@ void enter_next_state(state_t new_state) {
 
 // Initial setup on system boot
 void setup(void) {
+    // ### Configure peripherals ###
     configure_io();
-    configure_timer();
+    configure_adc();
+    configure_timer0();
+    configure_timer1();
     
-    // Interrupts Configuration
+    // ### Interrupts Configuration ###
     RCONbits.IPEN = 1; // Enables Interrupt Priorities
     INTCON = 0b11110000; 
     /* 
@@ -322,18 +369,11 @@ void setup(void) {
     
     // ### FSM Starting Conditions ###
     // State: S2 (All Red)
-//    state = ST_ALL_RED;
-//    // Inputs: Ped Done, SR Done, upper 5 bits always 1
-//    //fsm_inputs = 0b000001100000000;
-//    wait_timer_flag = 1;
-//    ped_cross_done = 1;
-//    side_road_done = 1;
+    state = ST_ALL_RED;
+    // Inputs: Ped Done, SR Done, upper 5 bits always 1
+    ped_cross_done = 1;
+    side_road_done = 1;
+    start_wait_timer();
     
-    // S0 Test
-    state = ST_MR_GREEN;
-    fsm_inputs = 0b1111100000000110;
-    side_road_req = 1;
-    ped_cross_req = 1;
-    start_nc_timer();
-    
+    ADCON0bits.GO=1; // starts initial ADC conversion
 }

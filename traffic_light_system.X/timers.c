@@ -1,6 +1,6 @@
 /*
  * Filename: timers.c
- * Author: jdb
+ * Author: jdb & George Doy
  * Date: 15/11/2026
  * Revision Number: 1
  * Target Device: PIC18F452
@@ -15,20 +15,40 @@ static volatile uint16_t timer_count[TMR_COUNT]; // Array to store timer "ticks"
 volatile uint8_t timer_expired = 0; // bitfield to store which "timers" have expired/completed
 
 
-void configure_timer() {
-    T0CON = 0b000010011;
+void configure_timer0() {
+    T0CON = 0b00000011;
     /* TIMER0 Configuration Bits
      * 
-     * TMR0ON  : 1, Don't start ticking immediately
+     * TMR0ON  : 0, Don't start ticking immediately
      * T08BIT  : 0, 16-bit mode
      * T0CS    : 0, Use system clock
      * T0SE    : 0, Don't care, not using external clock
      * PSA     : 0, Prescale assigned
      * T0PS0:2 : 011, 1:16 prescale
      */
-    TMR0H = TMR0H_VAL; // Preload "28036" into the TMR0L and H registers
+    TMR0H = TMR0H_VAL;      // Preload "28036" into the TMR0L and H registers
     TMR0L = TMR0L_VAL;
-    T0CONbits.TMR0ON = 1; // Start the timer after preloading
+    T0CONbits.TMR0ON = 1;   // Start the timer after preloading
+}
+
+
+void configure_timer1() {
+    T1CON = 0b10100100;
+    /* TIMER1 Configuration Bits
+     * 
+     * RD16      : 1,  16-Bit mode
+     * Bit 6 Unused
+     * T1CKPS0:1 : 10, 1:4 Prescale
+     * T1OSCEN   : 0,  T1 Oscillator Disabled
+     * !T1SYNC   : 0,  Ignored, set to 0
+     * TMR1CS    : 0,  Internal Clock
+     * TMR1ON    : 0,  Stop timer whilst we configure it
+     */
+    PIR1bits.TMR1IF=0;      // reset timer1 interrupt flag
+    IPR1bits.TMR1IP = 0;    // Configure TMR1 to low priority
+    TMR1H = TMR1H_VAL;      // timer1 high bit
+    TMR1L = TMR1L_VAL;      // timer1 low bit
+    T1CONbits.TMR1ON=1;     // start timer1
 }
 
 
@@ -81,7 +101,7 @@ void stop_red_timer() {
 // 2 minute "No Change" Timer
 void start_nc_timer() {
     //tmr0_start(TMR_NC, MS_TO_TICK(120000));
-    tmr0_start(TMR_NC, MS_TO_TICK(2000)); // Test Case, 2 seconds so I dont wait ages
+    tmr0_start(TMR_NC, MS_TO_TICK(3000)); // Test Case, 10 seconds so I dont wait ages for testing
 }
 
 
@@ -99,7 +119,8 @@ void start_wait_timer() {
 
 // 5 minute "Watchdog timer", if not change happens for 5 mins, do a complete loop
 void start_wd_timer() {
-    tmr0_start(TMR_WD, MS_TO_TICK(300000));
+    //tmr0_start(TMR_WD, MS_TO_TICK(300000));
+    tmr0_start(TMR_WD, MS_TO_TICK(103000000));
 }
 
 

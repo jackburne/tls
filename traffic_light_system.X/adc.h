@@ -1,20 +1,41 @@
-/* 
- * File:   adc.h
- * Author: jdb
- *
- * Created on 11 November 2026, 15:23
- */
+/*
+ * Filename: adc.h
+ * Author: George Doy
+ * Date: Nov 2026
+ * Revision Number: 2
+ * Target Device: PIC18F452
+ * Compiler: XC8
+*/
 
 #ifndef ADC_H
 #define	ADC_H
 
 #include <xc.h>
 
-// ADC Channel select bits for our different sensors
-#define MR_SENSOR_1 0b000
-#define MR_SENSOR_2 0b010
-#define SR_SENSOR_1 0b001
-#define SR_SENSOR_2 0b011
+#define CAR 71 // Defines 'CAR' as a voltage threshold of 71/255 which is equivalent to 1.4V/5V 
+
+// enum for switching between the different ADC input channels
+typedef enum {
+    ADC_MR1,
+    ADC_MR2,
+    ADC_SR1,
+    ADC_SR2,
+    ADC_NUM_CHAN
+} adc_idx_t;
+
+// list to store the different ADC channels
+static const uint8_t adc_chans[ADC_NUM_CHAN] = {
+    0b000, // RA0, Main Road Sensor 1
+    0b001, // RA1, Main Road Sensor 2
+    0b010, // RA2, Side Road Sensor 1
+    0b011  // RA3, Side Road Sensor 2
+};
+
+static uint8_t adc_idx = 0;   // current index in the adc_chans list
+
+// Function definitions
+void configure_adc(void);   // configures the ADC SFRs
+void switch_adc_chan(void);     // Handle a finished conversion
 
 #endif	/* ADC_H */
 

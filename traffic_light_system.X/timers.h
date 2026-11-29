@@ -1,6 +1,6 @@
 /*
  * Filename: timers.h
- * Author: jdb
+ * Author: jdb & George Doy
  * Date: 11/11/2026
  * Revision Number: 1
  * Target Device: PIC18F452
@@ -15,6 +15,9 @@
 // TIMER0 preload values, reset on every ISR trigger
 #define TMR0H_VAL 0x6D
 #define TMR0L_VAL 0x84
+// TIMER1 preload values, reset on ISR. Sets a 25ms timer
+#define TMR1H_VAL 0x6D
+#define TMR1L_VAL 0x83
 
 extern volatile uint8_t timer_expired; // Each bit represents one of the timers 
                                       // in the enum below
@@ -33,7 +36,8 @@ typedef enum {
 
 // Function definitions
 // HW clock setup
-void configure_timer(void);
+void configure_timer0(void);
+void configure_timer1(void);
 // HW clock start/stop functions
 void tmr0_start(timer_id_t id, uint16_t ticks);
 void tmr0_stop(timer_id_t);
