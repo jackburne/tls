@@ -31,7 +31,7 @@ static const uint8_t adc_chans[ADC_NUM_CHAN] = {
     0b011  // RA3, Side Road Sensor 2
 };
 
-extern volatile uint8_t adc_idx = 0;   // current index in the adc_chans list
+extern volatile uint8_t adc_idx;   // current index in the adc_chans list
 
 // Function definitions
 void configure_adc(void);   // configures the ADC SFRs
