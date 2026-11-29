@@ -18,7 +18,7 @@
 void configure_io (void) {
     // Port A RA0-3 are inputs, don't care about 4-6, 7 unused
     ROAD_SENSE_CFG = 0b00001111;
-    ADCON1bits.PCFG = 0b0000; // Sets Port A as all analog inputs
+    //ADCON1bits.PCFG = 0b0000; // Sets Port A as all analog inputs
     // Port B RB0 is input, everything else output
     PED_CFG = 0b00000001;
     // Port D is all the road and pedestrian lights, all digital outs
