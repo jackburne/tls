@@ -20,9 +20,10 @@ void configure_io (void) {
     ROAD_SENSE_CFG = 0b00001111;
     //ADCON1bits.PCFG = 0b0000; // Sets Port A as all analog inputs
     // Port B RB0 is input, everything else output
-    PED_CFG = 0b00000001;
-    // Port D is all the road and pedestrian lights, all digital outs
-    LIGHT_CFG = 0b00000000;
+    PED_WL_CFG = 0b00000001;
+    // Port D and E are all the road and pedestrian lights, all digital outs
+    LIGHT1_CFG = 0b00000000;
+    LIGHT2_CFG = 0b00000000;
 }
 
 
@@ -109,16 +110,28 @@ void set_sr(int desired_light) {
 void set_pc(int desired_light) {
     switch (desired_light) {
         case 0: // RED Only
-            OUT_PED_RED = 1;
-            OUT_PED_GRE = 0;
+            OUT_PED_RED1 = 1;
+            OUT_PED_RED2 = 1;
+            OUT_PED_RED3 = 1;
+            OUT_PED_GRE1 = 0;
+            OUT_PED_GRE2 = 0;
+            OUT_PED_GRE3 = 0;
             break;
         case 1: // GREEN Only
-            OUT_PED_RED = 0;
-            OUT_PED_GRE = 1;
+            OUT_PED_RED1 = 0;
+            OUT_PED_RED2 = 0;
+            OUT_PED_RED3 = 0;
+            OUT_PED_GRE1 = 1;
+            OUT_PED_GRE2 = 1;
+            OUT_PED_GRE3 = 1;
             break;
         default: // Any other input forces an RED
-            OUT_PED_RED = 1;
-            OUT_PED_GRE = 0;
+            OUT_PED_RED1 = 1;
+            OUT_PED_RED2 = 1;
+            OUT_PED_RED3 = 1;
+            OUT_PED_GRE1 = 0;
+            OUT_PED_GRE2 = 0;
+            OUT_PED_GRE3 = 0;
             break;
     }
 }

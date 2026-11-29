@@ -16,10 +16,12 @@
 // ### Port Configuration ###
 // Port A is analogue sensors for the main and side road
 #define ROAD_SENSE_CFG TRISA
-// Port B is the I/O for pedestrian buttons and lights
-#define PED_CFG TRISB
+// Port B is the I/O for pedestrian buttons and wait lights
+#define PED_WL_CFG TRISB
 // Port D is lighting
-#define LIGHT_CFG TRISD
+#define LIGHT1_CFG TRISD
+// Port E is also some lighting
+#define LIGHT2_CFG TRISE
 
 
 // ### Pin Assignments & Naming ###
@@ -34,14 +36,18 @@
 // Use macro like: PED_WL_SET(0b1111) to turn all wait lights on
 
 // Road Lights
-#define OUT_PED_GRE LATDbits.LATD0
-#define OUT_PED_RED LATDbits.LATD1
-#define OUT_SR_GRE  LATDbits.LATD2
-#define OUT_SR_AMB  LATDbits.LATD3
-#define OUT_SR_RED  LATDbits.LATD4
-#define OUT_MR_GRE  LATDbits.LATD5
-#define OUT_MR_AMB  LATDbits.LATD6
-#define OUT_MR_RED  LATDbits.LATD7
+#define OUT_PED_GRE1    LATDbits.LATD0
+#define OUT_PED_GRE2    LATEbits.LATE0
+#define OUT_PED_GRE3    LATBbits.LATB2
+#define OUT_PED_RED1    LATDbits.LATD1
+#define OUT_PED_RED2    LATEbits.LATE1
+#define OUT_PED_RED3    LATBbits.LATB3
+#define OUT_SR_GRE      LATDbits.LATD2
+#define OUT_SR_AMB      LATDbits.LATD3
+#define OUT_SR_RED      LATDbits.LATD4
+#define OUT_MR_GRE      LATDbits.LATD5
+#define OUT_MR_AMB      LATDbits.LATD6
+#define OUT_MR_RED      LATDbits.LATD7
 // Using the Latched outputs instead of PORTx bits
 // as this removes the need for reading the value directly off the port each time.
 // instead, it will just assume the value is whatever the PORTx register holds
