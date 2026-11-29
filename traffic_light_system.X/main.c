@@ -150,8 +150,8 @@ void main(void) {
                 }
                 break;
             case ST_SR_GREEN:       // S5
-                if (ANY_SET(fsm_inputs, IN_FS_TIMER_DONE) ||
-                        ALL_SET(fsm_inputs, (IN_RED_TIMER_DONE | IN_MR_REQ))) {
+                if (ANY_SET(fsm_inputs, IN_RED_TIMER_DONE) ||
+                        ALL_SET(fsm_inputs, (IN_FS_TIMER_DONE | IN_MR_REQ))) {
                     enter_next_state(ST_SR_AMBER);
                 }
                 break;
@@ -289,6 +289,7 @@ void enter_next_state(state_t new_state) {
             set_pc(1);
             // Pedestrian loop has now been done, switch off wait light
             ped_cross_done = 1;
+            ped_cross_req = 0;
             set_wl(0);
             // Clear the pc timer flag & start the timer
             pc_timer_flag = 0;
@@ -373,11 +374,10 @@ void setup(void) {
     
     // ### FSM Starting Conditions ###
     // State: S2 (All Red)
-    state = ST_ALL_RED;
     // Inputs: Ped Done, SR Done, upper 5 bits always 1
     ped_cross_done = 1;
     side_road_done = 1;
-    start_wait_timer();
+    enter_next_state(ST_ALL_RED);
     
     ADCON0bits.GO=1; // starts initial ADC conversion
 }
