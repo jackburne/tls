@@ -49,7 +49,7 @@ volatile bool main_road_req = 0;
 volatile bool side_road_req = 0;
 volatile bool ped_cross_req = 0;
 uint16_t fsm_inputs; // FSM input vector
-state_t state;       // Current Machine State
+volatile state_t state;       // Current Machine State
         
         
 // ## Function declarations
@@ -132,12 +132,13 @@ void main(void) {
         update_input_vector(); // Process any new async flags from interrupts
         switch (state) { // Check the transition requirements from each state
             case ST_ALL_RED:        // S2
-                if (NONE_SET(fsm_inputs, (IN_PC_REQ | IN_SR_REQ)) 
+                if (NONE_SET(fsm_inputs, (IN_PC_REQ | IN_SR_REQ | IN_WD_TIMER_DONE)) 
                         && ALL_SET(fsm_inputs, IN_WAIT_TIMER_DONE)) {
                     enter_next_state(ST_MR_AMBER_RED);
                 } else if (ALL_SET(fsm_inputs, IN_PC_REQ | IN_WAIT_TIMER_DONE)) {
                     enter_next_state(ST_PED_GREEN);
-                } else if (ALL_SET(fsm_inputs, (IN_SR_REQ | IN_WAIT_TIMER_DONE))) {
+                } else if (ANY_SET(fsm_inputs, (IN_SR_REQ | IN_WD_TIMER_DONE))
+                        && ALL_SET(fsm_inputs, IN_WAIT_TIMER_DONE)) {
                     enter_next_state(ST_SR_AMBER_RED);
                 }
                 break;
@@ -248,6 +249,7 @@ void update_input_vector() {
 // Handles any processing required by the new state (updating lights, flags,
 // starting timers etc.)
 void enter_next_state(state_t new_state) {
+    state = new_state; // Update the global state to the new one
     switch (new_state) {
         case ST_MR_GREEN: // S0
             // Set Main Road to GREEN, all other red
@@ -344,7 +346,6 @@ void enter_next_state(state_t new_state) {
             start_amb_timer();
             break;
     }
-    state = new_state; // Update the global state to the new one
 }
 
 
@@ -377,6 +378,7 @@ void setup(void) {
     // ### FSM Starting Conditions ###
     // State: S2 (All Red)
     // Inputs: Ped Done, SR Done, upper 5 bits always 1
+    set_wl(0); // Wait Lights could potentially be on a startup, force off
     ped_cross_done = 1;
     side_road_done = 1;
     enter_next_state(ST_ALL_RED);
