@@ -110,12 +110,12 @@ void set_sr(int desired_light) {
 void set_pc(int desired_light) {
     switch (desired_light) {
         case 0: // RED Only
-            OUT_PED_RED1 = 1;
-            OUT_PED_RED2 = 1;
-            OUT_PED_RED3 = 1;
             OUT_PED_GRE1 = 0;
             OUT_PED_GRE2 = 0;
             OUT_PED_GRE3 = 0;
+            OUT_PED_RED1 = 1;
+            OUT_PED_RED2 = 1;
+            OUT_PED_RED3 = 1;
             break;
         case 1: // GREEN Only
             OUT_PED_RED1 = 0;
@@ -126,12 +126,12 @@ void set_pc(int desired_light) {
             OUT_PED_GRE3 = 1;
             break;
         default: // Any other input forces an RED
-            OUT_PED_RED1 = 1;
-            OUT_PED_RED2 = 1;
-            OUT_PED_RED3 = 1;
             OUT_PED_GRE1 = 0;
             OUT_PED_GRE2 = 0;
             OUT_PED_GRE3 = 0;
+            OUT_PED_RED1 = 1;
+            OUT_PED_RED2 = 1;
+            OUT_PED_RED3 = 1;
             break;
     }
 }
