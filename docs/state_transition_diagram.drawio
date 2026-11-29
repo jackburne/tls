@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="peWwtOhfornLwC_rry92">
-    <mxGraphModel dx="2002" dy="2018" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1887" dy="2018" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -94,8 +94,8 @@
             <mxPoint x="5" y="-2" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="RaNBGKWeFwHUG1s1rRig-56" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S4&lt;/div&gt;&lt;div&gt;MR R, SR AR, PC R,&lt;/div&gt;&lt;div&gt;AMBER Timer Starts&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="410" y="310" as="geometry" />
+        <mxCell id="RaNBGKWeFwHUG1s1rRig-56" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S4&lt;/div&gt;&lt;div&gt;MR R, SR AR, PC R,&lt;/div&gt;&lt;div&gt;WD set to 0&lt;/div&gt;&lt;div&gt;AMBER Timer Starts&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="120" x="410" y="310" as="geometry" />
         </mxCell>
         <mxCell id="IJLJ-GwN9L0bm96TweIa-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Unless stated, any other inputs do not transition to a new state, they simply loop back to the current state" vertex="1">
           <mxGeometry height="50" width="220" x="-390" y="-70" as="geometry" />

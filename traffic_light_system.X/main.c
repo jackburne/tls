@@ -306,8 +306,9 @@ void enter_next_state(state_t new_state) {
             set_mr(0);
             set_sr(1);
             set_pc(0);
-            // Clear the amb timer flag & Start the the timer
+            // Clear the amb timer flag and watchdog timer & Start the the timer
             amb_timer_flag = 0;
+            watchdog_flag = 0;
             start_amb_timer();
             break;
         case ST_SR_GREEN: // S5
