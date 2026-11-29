@@ -241,6 +241,9 @@ void update_input_vector() {
     // Check for the "Fast Switch" timer
     if (fs_timer_flag)                    in |= IN_FS_TIMER_DONE;
     
+    // Check for the Pedestrian Crossing timer
+    if (pc_timer_flag)                    in |= IN_PC_TIMER_DONE;
+    
     // Update the real input vector after considering all the flags
     fsm_inputs = in;
 }
