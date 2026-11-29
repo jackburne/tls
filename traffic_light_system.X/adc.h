@@ -26,12 +26,12 @@ typedef enum {
 // list to store the different ADC channels
 static const uint8_t adc_chans[ADC_NUM_CHAN] = {
     0b000, // RA0, Main Road Sensor 1
-    0b001, // RA1, Main Road Sensor 2
-    0b010, // RA2, Side Road Sensor 1
+    0b010, // RA2, Main Road Sensor 2
+    0b001, // RA1, Side Road Sensor 1
     0b011  // RA3, Side Road Sensor 2
 };
 
-static uint8_t adc_idx = 0;   // current index in the adc_chans list
+extern volatile uint8_t adc_idx = 0;   // current index in the adc_chans list
 
 // Function definitions
 void configure_adc(void);   // configures the ADC SFRs

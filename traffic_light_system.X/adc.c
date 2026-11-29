@@ -13,6 +13,9 @@
 #include "adc.h"
 
 
+volatile uint8_t adc_idx = 0;
+
+
 void switch_adc_chan() {
     // If we have reached the final enum (which represents the length of the list),
     // start from 0 (MR1) again
