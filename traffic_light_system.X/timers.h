@@ -24,7 +24,7 @@ extern volatile uint8_t timer_expired; // Each bit represents one of the timers
 
 typedef enum {
     TMR_AMB,
-    TMR_RED,
+    TMR_SR,
     TMR_NC,
     TMR_PC,
     TMR_WAIT,

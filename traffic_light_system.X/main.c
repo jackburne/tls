@@ -36,7 +36,7 @@ typedef enum {
 volatile bool watchdog_flag      = 0;
 volatile bool nochange_flag      = 0;
 volatile bool amb_timer_flag     = 0;
-volatile bool red_timer_flag     = 0;
+volatile bool sr_timer_flag     = 0;
 volatile bool pc_timer_flag      = 0;
 volatile bool wait_timer_flag    = 0;
 volatile bool fs_timer_flag      = 0;
@@ -153,7 +153,7 @@ void main(void) {
                 }
                 break;
             case ST_SR_GREEN:       // S5
-                if (ANY_SET(fsm_inputs, IN_RED_TIMER_DONE) ||
+                if (ANY_SET(fsm_inputs, IN_SR_TIMER_DONE) ||
                         ALL_SET(fsm_inputs, (IN_FS_TIMER_DONE | IN_MR_REQ))) {
                     enter_next_state(ST_SR_AMBER);
                 }
@@ -194,7 +194,7 @@ void check_timer_flags() {
     
     if (tmp_expired & (1u << TMR_AMB))  amb_timer_flag = 1; // AMBER timer fired
     
-    if (tmp_expired & (1u << TMR_RED))  red_timer_flag = 1; // RED timer fired
+    if (tmp_expired & (1u << TMR_SR))  sr_timer_flag = 1; // RED timer fired
     
     if (tmp_expired & (1u << TMR_NC))  nochange_flag = 1;   // NO CHANGE timer fired
     
@@ -233,7 +233,7 @@ void update_input_vector() {
     if (amb_timer_flag)                   in |= IN_AMB_TIMER_DONE;
     
     // Check for Red Light Timer
-    if (red_timer_flag)                   in |= IN_RED_TIMER_DONE;
+    if (sr_timer_flag)                    in |= IN_SR_TIMER_DONE;
     
     // Check Wait (All Red) Timer
     if (wait_timer_flag)                  in |= IN_WAIT_TIMER_DONE;
@@ -259,11 +259,10 @@ void enter_next_state(state_t new_state) {
             set_mr(3);
             set_sr(0);
             set_pc(0);
-            // Clear the "No Change", Watchdog & main road request flags
+            // Clear the "No Change" & Watchdog flags
             watchdog_flag = 0;
             nochange_flag = 0;
             wait_timer_flag = 0;
-            main_road_req = 0;
             // Start the "No Change" & Watchdog timers
             start_nc_timer();
             start_wd_timer();
@@ -273,8 +272,9 @@ void enter_next_state(state_t new_state) {
             set_mr(2);
             set_sr(0);
             set_pc(0);
-            // Clearing the amber timer flag & Stop the Watchdog timer if 
-            // running, start the amber timer
+            // Clearing the amber timer and main road request flags & Stop the 
+            // Watchdog timer if running, start the amber timer
+            main_road_req = 0;
             amb_timer_flag = 0;
             stop_wd_timer();
             start_amb_timer();
@@ -316,10 +316,9 @@ void enter_next_state(state_t new_state) {
             set_mr(0);
             set_sr(3);
             set_pc(0);
-            // Clear red, fast switch & side road request flags & Start the timers
-            red_timer_flag = 0;
+            // Clear red, fast switch flags & Start the timers
+            sr_timer_flag = 0;
             fs_timer_flag = 0;
-            side_road_req = 0;
             start_sr_timer();
             start_fast_switch_timer();
             break;
@@ -328,8 +327,9 @@ void enter_next_state(state_t new_state) {
             set_mr(0);
             set_sr(2);
             set_pc(0);
-            // Side Road has now been done
+            // Side Road has now been done, clear request
             side_road_done = 1;
+            side_road_req = 0;
             // If running, stop the fast switch timer, and start the amber timer
             stop_fast_switch_timer();
             stop_sr_timer();

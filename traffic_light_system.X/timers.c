@@ -81,7 +81,7 @@ void tmr0_tick() {
 }
 
 
-// 3 Second time for Amber Light
+// 2s time for Amber Light
 void start_amb_timer() {
     tmr0_start(TMR_AMB, MS_TO_TICK(2000));
 }
@@ -117,7 +117,7 @@ void start_wait_timer() {
 }
 
 
-// 5 minute "Watchdog timer", if not change happens for 30s, do a side road loop
+// if not change happens for 30s, do a side road loop
 void start_wd_timer() {
     tmr0_start(TMR_WD, MS_TO_TICK(30000));
 }

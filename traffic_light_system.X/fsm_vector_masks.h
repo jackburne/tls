@@ -20,7 +20,7 @@
 #define IN_WD_TIMER_DONE    (1u << 3)   // "Bad Sensor" Watchdog Timer has fired
 #define IN_NC_TIMER_DONE    (1u << 4)   // "No Change away from Main Road" timer has fired
 #define IN_AMB_TIMER_DONE   (1u << 5)   // AMBER light Timer has fired
-#define IN_RED_TIMER_DONE   (1u << 6)   // RED light Timer has fired
+#define IN_SR_TIMER_DONE   (1u << 6)   // RED light Timer has fired
 #define IN_WAIT_TIMER_DONE  (1u << 7)   // WAIT Timer fires
 #define IN_FS_TIMER_DONE    (1u << 8)   // "Fast Switch", i.e. there is demand from the main road
 #define IN_PC_TIMER_DONE    (1u << 9)  // Pedestrian Crossing done this loop?
