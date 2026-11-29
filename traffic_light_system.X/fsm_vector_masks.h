@@ -13,7 +13,7 @@
 #define	FSM_VECTOR_MASKS_H
 
 // Bit masks for the input vector
-// bit11-15: Not Used
+// bit10-15: Not Used
 #define IN_MR_REQ           (1u << 0)   // Main Road Request
 #define IN_SR_REQ           (1u << 1)   // Side Road Request (SR_REQ = !SR_LOOP_DONE && side_road_req)
 #define IN_PC_REQ           (1u << 2)   // Pedestrian Waitlight/Pedestrian Request
@@ -22,9 +22,8 @@
 #define IN_AMB_TIMER_DONE   (1u << 5)   // AMBER light Timer has fired
 #define IN_RED_TIMER_DONE   (1u << 6)   // RED light Timer has fired
 #define IN_WAIT_TIMER_DONE  (1u << 7)   // WAIT Timer fires
-#define IN_SR_TIMER_DONE    (1u << 8)   // Side Road Timer (longer than RED timer, allows a faster transition to main road if MR_REQ=1)
-#define IN_FS_TIMER_DONE    (1u << 9)   // "Fast Switch", i.e. there is demand from the main road
-#define IN_PC_TIMER_DONE    (1u << 10)  // Pedestrian Crossing done this loop?
+#define IN_FS_TIMER_DONE    (1u << 8)   // "Fast Switch", i.e. there is demand from the main road
+#define IN_PC_TIMER_DONE    (1u << 9)  // Pedestrian Crossing done this loop?
 
 // Useful macros to check input conditions
 #define ALL_SET(v, m)   (((v) & (m)) == (m)) // Are all the mask bits (m) set in the input vector (v)?

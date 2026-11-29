@@ -210,7 +210,7 @@ void check_timer_flags() {
 // Called once per system loop, updates the FSM's input vector based on recent
 // interrupts
 void update_input_vector() {
-    uint16_t in = 0b1111100000000000; // Temporary input vector of all 0's, 1's for the upper bits we don't use (11-15)
+    uint16_t in = 0b1111110000000000; // Temporary input vector of all 0's, 1's for the upper bits we don't use (10-15)
     
     // Check for Main Road Requests
     if (main_road_req && !main_road_done) in |= IN_MR_REQ;
