@@ -48,7 +48,7 @@
         <mxCell id="SFejIPYQzGJR8PbVkgfw-17" edge="1" parent="1" source="RaNBGKWeFwHUG1s1rRig-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="RaNBGKWeFwHUG1s1rRig-56">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="SFejIPYQzGJR8PbVkgfw-18" connectable="0" parent="SFejIPYQzGJR8PbVkgfw-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;WAIT T Fires&lt;/div&gt;&lt;div&gt;[(SR_REQ=1 &amp;amp;&amp;amp; PC_REQ=0) || WD=1]&lt;/div&gt;" vertex="1">
+        <mxCell id="SFejIPYQzGJR8PbVkgfw-18" connectable="0" parent="SFejIPYQzGJR8PbVkgfw-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;WAIT T Fires&lt;/div&gt;&lt;div&gt;[PC_REQ=0 &amp;amp;&amp;amp; (SR_REQ=1 || WD=1)]&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.3285" y="-2" as="geometry">
             <mxPoint x="126" y="-22" as="offset" />
           </mxGeometry>
@@ -149,7 +149,7 @@
         <mxCell id="SFejIPYQzGJR8PbVkgfw-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S5&lt;/div&gt;&lt;div&gt;MR R, SR G, PC R,&lt;/div&gt;&lt;div&gt;SR Timer Starts&lt;/div&gt;&lt;div&gt;FS Timer Starts&lt;/div&gt;" vertex="1">
           <mxGeometry height="80" width="120" x="140" y="430" as="geometry" />
         </mxCell>
-        <mxCell id="SFejIPYQzGJR8PbVkgfw-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&quot;WD&quot; Represent a watchdog flag. When the WD Timer fires, WD is set to 1. This means no sensor input has been detected for a at least 30 seconds, and thus a transition to the side road should occur. This covers sensor failure, or a lighter vehicle that won&#39;t trigger the road sensors." vertex="1">
+        <mxCell id="SFejIPYQzGJR8PbVkgfw-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&quot;WD&quot; Represent a watchdog flag. When the WD Timer fires, WD is set to 1. This means no sensor input has been detected for at least 30 seconds, and thus a transition to the side road should occur. This covers sensor failure, or a lighter vehicle that won&#39;t trigger the road sensors." vertex="1">
           <mxGeometry height="130" width="220" x="-390" y="60" as="geometry" />
         </mxCell>
         <mxCell id="SFejIPYQzGJR8PbVkgfw-28" edge="1" parent="1" source="SFejIPYQzGJR8PbVkgfw-25" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="RaNBGKWeFwHUG1s1rRig-30">
