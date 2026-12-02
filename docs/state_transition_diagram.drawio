@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="peWwtOhfornLwC_rry92">
-    <mxGraphModel dx="1887" dy="2018" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="3146" dy="2203" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -172,7 +172,7 @@
         <mxCell id="SFejIPYQzGJR8PbVkgfw-35" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Any timer that fires, remains in a &quot;1&quot; state until it is restarted" vertex="1">
           <mxGeometry height="50" width="220" x="-390" y="270" as="geometry" />
         </mxCell>
-        <mxCell id="SFejIPYQzGJR8PbVkgfw-36" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="RED Timer &amp;gt; FS Timer" vertex="1">
+        <mxCell id="SFejIPYQzGJR8PbVkgfw-36" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="SR Timer &amp;gt; FS Timer" vertex="1">
           <mxGeometry height="30" width="160" x="-60" y="510" as="geometry" />
         </mxCell>
         <mxCell id="SFejIPYQzGJR8PbVkgfw-40" edge="1" parent="1" source="SFejIPYQzGJR8PbVkgfw-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="RaNBGKWeFwHUG1s1rRig-30">
