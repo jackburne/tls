@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="peWwtOhfornLwC_rry92">
-    <mxGraphModel dx="3146" dy="2203" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1518" dy="1954" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -15,7 +15,7 @@
         <mxCell id="RaNBGKWeFwHUG1s1rRig-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S0&lt;/div&gt;&lt;div&gt;MR G, SR R, PC R&lt;/div&gt;&lt;div&gt;NC Timer Starts&lt;/div&gt;&lt;div&gt;WD Timer Starts&lt;/div&gt;" vertex="1">
           <mxGeometry height="70" width="120" x="-90" y="-70" as="geometry" />
         </mxCell>
-        <mxCell id="RaNBGKWeFwHUG1s1rRig-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S1&lt;/div&gt;&lt;div&gt;MR A, SR, R, PC R,&amp;nbsp;&lt;/div&gt;&lt;div&gt;AMBER Timer Starts&lt;/div&gt;&lt;div&gt;WD Timer Stopped&lt;/div&gt;" vertex="1">
+        <mxCell id="RaNBGKWeFwHUG1s1rRig-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S1&lt;/div&gt;&lt;div&gt;MR A, SR R, PC R,&amp;nbsp;&lt;/div&gt;&lt;div&gt;AMBER Timer Starts&lt;/div&gt;&lt;div&gt;WD Timer Stopped&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="120" x="410" y="-65" as="geometry" />
         </mxCell>
         <mxCell id="SFejIPYQzGJR8PbVkgfw-15" edge="1" parent="1" source="RaNBGKWeFwHUG1s1rRig-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="RaNBGKWeFwHUG1s1rRig-30">
@@ -48,7 +48,7 @@
         <mxCell id="SFejIPYQzGJR8PbVkgfw-17" edge="1" parent="1" source="RaNBGKWeFwHUG1s1rRig-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="RaNBGKWeFwHUG1s1rRig-56">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="SFejIPYQzGJR8PbVkgfw-18" connectable="0" parent="SFejIPYQzGJR8PbVkgfw-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;WAIT T Fires&lt;/div&gt;&lt;div&gt;[SR_REQ=1 || WD=1]&lt;/div&gt;" vertex="1">
+        <mxCell id="SFejIPYQzGJR8PbVkgfw-18" connectable="0" parent="SFejIPYQzGJR8PbVkgfw-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;WAIT T Fires&lt;/div&gt;&lt;div&gt;[(SR_REQ=1 &amp;amp;&amp;amp; PC_REQ=0) || WD=1]&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.3285" y="-2" as="geometry">
             <mxPoint x="126" y="-22" as="offset" />
           </mxGeometry>
@@ -61,7 +61,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="SFejIPYQzGJR8PbVkgfw-23" connectable="0" parent="SFejIPYQzGJR8PbVkgfw-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;WAIT T Fires&lt;/div&gt;&lt;div&gt;[PC_REQ=0 &amp;amp;&amp;amp; SR_REQ=0]&lt;/div&gt;" vertex="1">
+        <mxCell id="SFejIPYQzGJR8PbVkgfw-23" connectable="0" parent="SFejIPYQzGJR8PbVkgfw-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;WAIT T Fires&lt;/div&gt;&lt;div&gt;[PC_REQ=0 &amp;amp;&amp;amp; SR_REQ=0 &amp;amp;&amp;amp; WD=0]&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="0.0793" y="-1" as="geometry">
             <mxPoint x="10" as="offset" />
           </mxGeometry>
@@ -77,7 +77,7 @@
             <mxPoint x="520" y="-50" as="sourcePoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="RaNBGKWeFwHUG1s1rRig-54" connectable="0" parent="RaNBGKWeFwHUG1s1rRig-53" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;AMBER T Fires&amp;nbsp;&lt;/div&gt;" vertex="1">
+        <mxCell id="RaNBGKWeFwHUG1s1rRig-54" connectable="0" parent="RaNBGKWeFwHUG1s1rRig-53" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;AMBER T Fires&amp;nbsp;&lt;/div&gt;&lt;div&gt;/ MR_REQ set to 0&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.3348" y="1" as="geometry">
             <mxPoint x="-1" y="14" as="offset" />
           </mxGeometry>
@@ -115,7 +115,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="IJLJ-GwN9L0bm96TweIa-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S7&lt;/div&gt;&lt;div&gt;MR AR, SR, R, PC R,&lt;/div&gt;&lt;div&gt;AMBER Timer Starts&lt;/div&gt;&lt;div&gt;WD set to 0&lt;/div&gt;&lt;div&gt;SD set to 0&lt;/div&gt;&lt;div&gt;PD set to 0&lt;/div&gt;" vertex="1">
+        <mxCell id="IJLJ-GwN9L0bm96TweIa-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S7&lt;/div&gt;&lt;div&gt;MR AR, SR R, PC R,&lt;/div&gt;&lt;div&gt;AMBER Timer Starts&lt;/div&gt;&lt;div&gt;WD set to 0&lt;/div&gt;&lt;div&gt;SD set to 0&lt;/div&gt;&lt;div&gt;PD set to 0&lt;/div&gt;" vertex="1">
           <mxGeometry height="95" width="120" x="-90" y="80" as="geometry" />
         </mxCell>
         <mxCell id="SFejIPYQzGJR8PbVkgfw-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="In any state other than S3 (PC G), an input of PC BTN will set the &quot;WL&quot; flag to 1, and trigger the Pedestrian Wait Light at any transition" vertex="1">
@@ -149,13 +149,13 @@
         <mxCell id="SFejIPYQzGJR8PbVkgfw-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S5&lt;/div&gt;&lt;div&gt;MR R, SR G, PC R,&lt;/div&gt;&lt;div&gt;SR Timer Starts&lt;/div&gt;&lt;div&gt;FS Timer Starts&lt;/div&gt;" vertex="1">
           <mxGeometry height="80" width="120" x="140" y="430" as="geometry" />
         </mxCell>
-        <mxCell id="SFejIPYQzGJR8PbVkgfw-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&quot;WD&quot; Represent a watchdog flag. When the WD Timer fires, WD is set to 1. This means no sensor input has been detected for a while, and thus a transition to the side road should occur. This covers sensor failure, or a lighter vehicle that won&#39;t trigger the road sensors." vertex="1">
+        <mxCell id="SFejIPYQzGJR8PbVkgfw-24" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&quot;WD&quot; Represent a watchdog flag. When the WD Timer fires, WD is set to 1. This means no sensor input has been detected for a at least 30 seconds, and thus a transition to the side road should occur. This covers sensor failure, or a lighter vehicle that won&#39;t trigger the road sensors." vertex="1">
           <mxGeometry height="130" width="220" x="-390" y="60" as="geometry" />
         </mxCell>
         <mxCell id="SFejIPYQzGJR8PbVkgfw-28" edge="1" parent="1" source="SFejIPYQzGJR8PbVkgfw-25" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;" target="RaNBGKWeFwHUG1s1rRig-30">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="SFejIPYQzGJR8PbVkgfw-29" connectable="0" parent="SFejIPYQzGJR8PbVkgfw-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="AMBER T Fires" vertex="1">
+        <mxCell id="SFejIPYQzGJR8PbVkgfw-29" connectable="0" parent="SFejIPYQzGJR8PbVkgfw-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;" value="&lt;div&gt;AMBER T Fires&lt;/div&gt;&lt;div&gt;/ SR_REQ set to 0&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="0.0647" y="2" as="geometry">
             <mxPoint x="-19" y="9" as="offset" />
           </mxGeometry>
@@ -163,8 +163,8 @@
         <mxCell id="SFejIPYQzGJR8PbVkgfw-25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;S6&lt;/div&gt;&lt;div&gt;MR R, SR A, PC R,&lt;/div&gt;&lt;div&gt;AMBER Timer Starts&lt;/div&gt;&lt;div&gt;SD set to 1&lt;/div&gt;&lt;div&gt;FS Timer Stopped&lt;/div&gt;&lt;div&gt;SR Timer Stopped&lt;/div&gt;" vertex="1">
           <mxGeometry height="95" width="120" x="140" y="270" as="geometry" />
         </mxCell>
-        <mxCell id="SFejIPYQzGJR8PbVkgfw-30" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;MR_REQ = (MR S1 || MR S2)&lt;/div&gt;&lt;div&gt;SR_REQ = (SR S1 || SR S2) &amp;amp;&amp;amp; !SD&lt;br&gt;PC_REQ = WL &amp;amp;&amp;amp; !PD&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="220" x="-390" y="470" as="geometry" />
+        <mxCell id="SFejIPYQzGJR8PbVkgfw-30" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;div&gt;MR_REQ = (MR S1 || MR S2)&lt;/div&gt;&lt;div&gt;SR_REQ = (SR S1 || SR S2) &amp;amp;&amp;amp; !SD&lt;br&gt;PC_REQ = WL &amp;amp;&amp;amp; !PD&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Note that MR_REQ and SR_REQ Latch to &quot;1&quot; when a car is present on the crossing&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="-390" y="470" as="geometry" />
         </mxCell>
         <mxCell id="SFejIPYQzGJR8PbVkgfw-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=default;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&quot;SD&quot;&amp;nbsp; and &quot;PD&quot; tells us that the side road and/or pedestrian crossing has recently been cleared, and we should prioritise the main road" vertex="1">
           <mxGeometry height="60" width="220" x="-390" y="200" as="geometry" />
